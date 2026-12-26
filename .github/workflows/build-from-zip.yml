@@ -1,0 +1,48 @@
+name: Build Mobile & TV APKs from ZIP
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Unzip OfflineCastPro project
+        run: |
+          ZIP_FILE=$(ls *.zip | head -n 1)
+          echo "Found ZIP: $ZIP_FILE"
+          unzip -o "$ZIP_FILE" -d unpacked_project
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Build Mobile & TV Debug APKs
+        run: |
+          cd unpacked_project/OfflineCastPro
+          gradle :mobile:assembleDebug :tv:assembleDebug --stacktrace
+
+      - name: Upload Mobile APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: OfflineCast-Mobile-APK
+          path: unpacked_project/OfflineCastPro/mobile/build/outputs/apk/debug/*.apk
+
+      - name: Upload Android TV APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: OfflineCast-TV-APK
+          path: unpacked_project/OfflineCastPro/tv/build/outputs/apk/debug/*.apk
