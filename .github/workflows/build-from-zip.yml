@@ -32,8 +32,22 @@ jobs:
 
       - name: Build Mobile & TV Debug APKs
         run: |
+          set -o pipefail
           cd unpacked_project/OfflineCastPro
-          gradle :mobile:assembleDebug :tv:assembleDebug --stacktrace
+          gradle :mobile:assembleDebug :tv:assembleDebug --stacktrace 2>&1 | tee build_log.txt || {
+            echo "## ❌ Build Failed — Exact Error Lines" >> "$GITHUB_STEP_SUMMARY"
+            echo '```text' >> "$GITHUB_STEP_SUMMARY"
+            grep -E "e: |ERROR:|FAILURE:|What went wrong|Unresolved reference|Duplicate" build_log.txt | tail -n 60 >> "$GITHUB_STEP_SUMMARY" \vert{}\vert{} tail -n 60 build_log.txt >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
+
+      - name: Upload Error Log (If Failed)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Build-Error-Log
+          path: unpacked_project/OfflineCastPro/build_log.txt
 
       - name: Upload Mobile APK
         uses: actions/upload-artifact@v4
