@@ -159,8 +159,10 @@ object TvDiscoveryClient {
                 if (localIps.contains(candidateIp)) continue
                 jobs.add(async(Dispatchers.IO) {
                     semaphore.withPermit {
-                        probeTcpTv(candidateIp, 8090, 350)?.let { found["OC:${it.ip}"] = it }
+                        val tv = probeTcpTv(candidateIp, 8090, 350)
+                        if (tv != null) found["OC:${tv.ip}"] = tv
                     }
+                    Unit
                 })
             }
         }
