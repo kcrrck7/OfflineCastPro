@@ -11,8 +11,8 @@ android {
         applicationId = "com.offlinecast.tv"
         minSdk = 24
         targetSdk = 34
-        versionCode = 9
-        versionName = "6.0.0"
+        versionCode = 10
+        versionName = "6.0.1"
     }
 
     buildTypes { release { isMinifyEnabled = false } }

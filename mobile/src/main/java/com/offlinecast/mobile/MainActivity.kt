@@ -266,18 +266,11 @@ class MainActivity : AppCompatActivity() {
             setPadding(40, 30, 40, 20)
         }
         val guideText = TextView(this).apply {
-            text = "2 Easy Ways to Connect ANY Smart TV:
-
-" +
-                "(A) Android TV / Fire TV / DLNA TV (Samsung, LG, Sony):
-" +
-                "Tap 'Find TVs' for 1-tap automatic casting.
-
-" +
-                "(B) ANY Smart TV Browser (No App Needed):
-" +
-                "Open your TV's web browser & type:
-$tvUrl"
+            text = "2 Easy Ways to Connect ANY Smart TV:\n\n" +
+                "(A) Android TV / Fire TV / DLNA TV (Samsung, LG, Sony):\n" +
+                "Tap 'Find TVs' for 1-tap automatic casting.\n\n" +
+                "(B) ANY Smart TV Browser (No App Needed):\n" +
+                "Open your TV's web browser & type:\n$tvUrl"
             textSize = 14f
         }
         container.addView(guideText)

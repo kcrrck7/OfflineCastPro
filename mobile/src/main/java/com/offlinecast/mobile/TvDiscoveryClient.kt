@@ -98,17 +98,11 @@ object TvDiscoveryClient {
         val locations = LinkedHashSet<String>()
         try {
             socket = DatagramSocket().apply { broadcast = true; soTimeout = 350 }
-            val mSearch = "M-SEARCH * HTTP/1.1
-" +
-                "HOST: 239.255.255.250:1900
-" +
-                "MAN: "ssdp:discover"
-" +
-                "MX: 1
-" +
-                "ST: urn:schemas-upnp-org:device:MediaRenderer:1
-
-"
+            val mSearch = "M-SEARCH * HTTP/1.1\r\n" +
+                "HOST: 239.255.255.250:1900\r\n" +
+                "MAN: \"ssdp:discover\"\r\n" +
+                "MX: 1\r\n" +
+                "ST: urn:schemas-upnp-org:device:MediaRenderer:1\r\n\r\n"
             val bytes = mSearch.toByteArray(Charsets.UTF_8)
             val addr = InetAddress.getByName("239.255.255.250")
             socket.send(DatagramPacket(bytes, bytes.size, addr, 1900))
