@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    android:keepScreenOn="true">
+
+    <!-- texture_view enables smooth 0°/90°/180°/270° video rotation on all Android/Google/Fire TVs -->
+    <androidx.media3.ui.PlayerView
+        android:id="@+id/playerView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        app:resize_mode="fit"
+        app:surface_type="texture_view"
+        app:use_controller="false" />
+
+    <ImageView
+        android:id="@+id/ivSlideshow"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitCenter"
+        android:visibility="gone" />
+
+    <WebView
+        android:id="@+id/tvWebView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/idleOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#081020"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="40dp">
+
+        <ImageView android:layout_width="96dp" android:layout_height="96dp" android:src="@mipmap/ic_launcher" />
+
+        <TextView
+            android:id="@+id/tvReadyHeading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="OfflineCast TV Ready (v6.0)"
+            android:textColor="#FFFFFF"
+            android:textSize="36sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvConnectedBanner"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="#064E3B"
+            android:paddingHorizontal="22dp"
+            android:paddingVertical="8dp"
+            android:text="● Display Connected"
+            android:textColor="#6EE7B7"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tvIpAddress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Connect phone on same Wi-Fi or Hotspot"
+            android:textColor="#38BDF8"
+            android:textSize="22sp" />
+
+        <TextView
+            android:id="@+id/tvDisplayModeBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="#0F2942"
+            android:paddingHorizontal="18dp"
+            android:paddingVertical="8dp"
+            android:text="Universal TV Receiver • 4K • Offline + WebCast"
+            android:textColor="#2DD4BF"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/tvControlOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="#E0090D16"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingVertical="18dp"
+        android:visibility="gone">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:id="@+id/tvOverlayTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Now Playing" android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold" />
+            <TextView android:id="@+id/tvOverlayResBadge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="#0F2942" android:paddingHorizontal="12dp" android:paddingVertical="4dp" android:text="MAX RES" android:textColor="#38BDF8" android:textSize="13sp" android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:id="@+id/tvCurTime" android:layout_width="64dp" android:layout_height="wrap_content" android:text="00:00" android:textColor="#CBD5E1" android:textSize="14sp" />
+            <SeekBar android:id="@+id/tvSeekBar" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:background="@drawable/tv_btn_selector" android:focusable="true" android:focusableInTouchMode="false" android:max="1000" android:nextFocusDown="@+id/btnTvPlayPause" android:paddingHorizontal="8dp" android:progressTint="#38BDF8" android:thumbTint="#FFFFFF" />
+            <TextView android:id="@+id/tvTotalTime" android:layout_width="64dp" android:layout_height="wrap_content" android:gravity="end" android:text="00:00" android:textColor="#CBD5E1" android:textSize="14sp" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center_vertical" android:orientation="horizontal">
+            <Button android:id="@+id/btnTvPlayPause" android:nextFocusUp="@+id/tvSeekBar" android:layout_width="wrap_content" android:layout_height="42dp" android:background="@drawable/tv_btn_selector" android:focusable="true" android:paddingHorizontal="14dp" android:text="Play/Pause" android:textColor="#FFFFFF" />
+            <Button android:id="@+id/btnTvBack10" android:nextFocusUp="@+id/tvSeekBar" android:layout_width="wrap_content" android:layout_height="42dp" android:layout_marginStart="8dp" android:background="@drawable/tv_btn_selector" android:focusable="true" android:paddingHorizontal="12dp" android:text="-10s" android:textColor="#FFFFFF" />
+            <Button android:id="@+id/btnTvFwd10" android:nextFocusUp="@+id/tvSeekBar" android:layout_width="wrap_content" android:layout_height="42dp" android:layout_marginStart="8dp" android:background="@drawable/tv_btn_selector" android:focusable="true" android:paddingHorizontal="12dp" android:text="+10s" android:textColor="#FFFFFF" />
+            <Button android:id="@+id/btnTvAudio" android:nextFocusUp="@+id/tvSeekBar" android:layout_width="wrap_content" android:layout_height="42dp" android:layout_marginStart="8dp" android:background="@drawable/tv_btn_selector" android:focusable="true" android:paddingHorizontal="12dp" android:text="Audio" android:textColor="#FFFFFF" />
+            <Button android:id="@+id/btnTvSubtitle" android:nextFocusUp="@+id/tvSeekBar" android:layout_width="wrap_content" android:layout_height="42dp" android:layout_marginStart="8dp" android:background="@drawable/tv_btn_selector" android:focusable="true" android:paddingHorizontal="12dp" android:text="Subs" android:textColor="#FFFFFF" />
+            <Button android:id="@+id/btnTvRotate" android:nextFocusUp="@+id/tvSeekBar" android:layout_width="wrap_content" android:layout_height="42dp" android:layout_marginStart="8dp" android:background="@drawable/tv_btn_selector" android:focusable="true" android:paddingHorizontal="12dp" android:text="Rot 0°" android:textColor="#FFFFFF" />
+            <Button android:id="@+id/btnTvSpeed" android:nextFocusUp="@+id/tvSeekBar" android:layout_width="wrap_content" android:layout_height="42dp" android:layout_marginStart="8dp" android:background="@drawable/tv_btn_selector" android:focusable="true" android:paddingHorizontal="12dp" android:text="1.0x" android:textColor="#FFFFFF" />
+            <Button android:id="@+id/btnTvRatio" android:nextFocusUp="@+id/tvSeekBar" android:layout_width="wrap_content" android:layout_height="42dp" android:layout_marginStart="8dp" android:background="@drawable/tv_btn_selector" android:focusable="true" android:paddingHorizontal="12dp" android:text="Fit" android:textColor="#FFFFFF" />
+            <Button android:id="@+id/btnTvPrevPhoto" android:layout_width="wrap_content" android:layout_height="42dp" android:layout_marginStart="8dp" android:background="@drawable/tv_btn_selector" android:focusable="true" android:paddingHorizontal="12dp" android:text="Prev" android:textColor="#FFFFFF" android:visibility="gone" />
+            <Button android:id="@+id/btnTvNextPhoto" android:layout_width="wrap_content" android:layout_height="42dp" android:layout_marginStart="8dp" android:background="@drawable/tv_btn_selector" android:focusable="true" android:paddingHorizontal="12dp" android:text="Next" android:textColor="#FFFFFF" android:visibility="gone" />
+            <Button android:id="@+id/btnTvSlideInterval" android:layout_width="wrap_content" android:layout_height="42dp" android:layout_marginStart="8dp" android:background="@drawable/tv_btn_selector" android:focusable="true" android:paddingHorizontal="12dp" android:text="5s" android:textColor="#FFFFFF" android:visibility="gone" />
+            <Button android:id="@+id/btnTvBgMusic" android:layout_width="wrap_content" android:layout_height="42dp" android:layout_marginStart="8dp" android:background="@drawable/tv_btn_selector" android:focusable="true" android:paddingHorizontal="12dp" android:text="BG Music" android:textColor="#FFFFFF" android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

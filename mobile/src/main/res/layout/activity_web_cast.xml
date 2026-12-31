@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#090D16"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#121927"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="8dp">
+
+        <Button android:id="@+id/btnWebBack" android:layout_width="42dp" android:layout_height="40dp" android:backgroundTint="#1E293B" android:text="&lt;" android:textColor="#FFFFFF" />
+        <EditText android:id="@+id/etWebUrl" android:layout_width="0dp" android:layout_height="40dp" android:layout_marginHorizontal="6dp" android:layout_weight="1" android:background="#0B1220" android:hint="Enter website URL or search..." android:imeOptions="actionGo" android:inputType="textUri" android:paddingHorizontal="10dp" android:singleLine="true" android:textColor="#FFFFFF" android:textColorHint="#64748B" android:textSize="13sp" />
+        <Button android:id="@+id/btnWebGo" android:layout_width="56dp" android:layout_height="40dp" android:backgroundTint="#0EA5E9" android:text="Go" android:textColor="#FFFFFF" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#0F172A"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="4dp">
+
+        <TextView android:id="@+id/tvAdBlockedCount" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="AdBlock ON (0) • Desktop ON" android:textColor="#2DD4BF" android:textSize="11sp" />
+        <Button android:id="@+id/btnToggleDesktop" android:layout_width="wrap_content" android:layout_height="30dp" android:backgroundTint="#1E293B" android:text="Desktop" android:textColor="#38BDF8" android:textSize="10sp" />
+        <Button android:id="@+id/btnCastPageToTv" android:layout_width="wrap_content" android:layout_height="30dp" android:layout_marginStart="6dp" android:backgroundTint="#2563EB" android:text="Open on TV" android:textColor="#FFFFFF" android:textSize="10sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#0B1120"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="4dp">
+
+        <Button android:id="@+id/btnBmYoutube" android:layout_width="0dp" android:layout_height="32dp" android:layout_weight="1" android:backgroundTint="#1E293B" android:text="YouTube" android:textColor="#E2E8F0" android:textSize="10sp" />
+        <Button android:id="@+id/btnBmHotstar" android:layout_width="0dp" android:layout_height="32dp" android:layout_marginStart="4dp" android:layout_weight="1" android:backgroundTint="#1E293B" android:text="JioHotstar" android:textColor="#E2E8F0" android:textSize="10sp" />
+        <Button android:id="@+id/btnBmAha" android:layout_width="0dp" android:layout_height="32dp" android:layout_marginStart="4dp" android:layout_weight="1" android:backgroundTint="#1E293B" android:text="aha" android:textColor="#E2E8F0" android:textSize="10sp" />
+        <Button android:id="@+id/btnBmZee5" android:layout_width="0dp" android:layout_height="32dp" android:layout_marginStart="4dp" android:layout_weight="1" android:backgroundTint="#1E293B" android:text="ZEE5" android:textColor="#E2E8F0" android:textSize="10sp" />
+    </LinearLayout>
+
+    <WebView android:id="@+id/webView" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#121927"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="8dp">
+
+        <TextView android:id="@+id/tvDetectedCount" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Browse &amp; play any video" android:textColor="#94A3B8" android:textSize="12sp" />
+        <Button android:id="@+id/btnWebFullscreenTv" android:layout_width="wrap_content" android:layout_height="38dp" android:backgroundTint="#1E293B" android:text="TV Full" android:textColor="#38BDF8" android:textSize="11sp" />
+        <Button android:id="@+id/btnCastDetectedStream" android:layout_width="wrap_content" android:layout_height="38dp" android:layout_marginStart="6dp" android:backgroundTint="#059669" android:text="Cast to TV" android:textColor="#FFFFFF" android:textStyle="bold" />
+    </LinearLayout>
+</LinearLayout>
